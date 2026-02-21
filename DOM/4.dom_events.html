@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM_Events</title>
+</head>
+<body>
+    <div>
+        <h1>DOM Events</h1>
+        <p>Learning of changebackgroundcolor using function,onmouseover,onmouseout(revert), change text to uppercase</p>
+        <button id="button" onclick="ChangeBackgroundColour()">Click me</button>
+            <div id="child" style="width:100px; height:50px; border:2px solid black; padding:50px; text-align:center; margin-top:10px;">
+                Hello World
+            </div><br>
+            <input id="input" type="text" onchange="upperCase()">
+    </div>
+    <script>
+
+         //changing background colour of button on click
+        // const button = document.getElementById('button')
+        // function ChangeBackgroundColour(){
+        //     button.style.backgroundColor = "skyblue";
+        // }
+
+       //changing background colour of body background then use body.style.backgroundColor instead of button.style.backgroundColor
+        function ChangeBackgroundColour(){
+            document.querySelector('body').style.backgroundColor = 'lightgreen';
+        }
+
+
+        //changing colour of box on mouseover, here we are calling function inside the event handler
+        document.getElementById('child').onmouseover = changeColor;
+
+        function changeColor(){
+            document.getElementById('child').style.backgroundColor = 'yellow'; 
+        }
+
+        
+        //reverting back the colour of box on mouseout
+        document.getElementById('child').onmouseout = revertColor;
+
+        function revertColor(){
+            document
+            document.getElementById('child').style.backgroundColor = 'white';
+            
+        }
+
+        //changing text to uppercase on input
+        function upperCase(){
+            const input = document.querySelector("input");
+            input.value = input.value.toUpperCase();
+        }
+
+        
+
+
+    </script>
+    
+</body>
+</html>

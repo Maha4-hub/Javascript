@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event_Bubbling_Capturin</title>
+    <style>
+        #div1,#div2,#div3{
+            display:grid;
+            width:60%;
+            height: 50%;
+            border:1px solid rgb(223, 10, 10);
+            margin-left: 15%;
+            margin-bottom: 20px;
+        }
+        #div1{
+            background-color: aquamarine;
+        }
+        #div2{
+            background-color: lightcoral;
+        }
+        #div3{
+            background-color:yellow;
+        }
+        #para1,#para2,#para3{
+            margin-left:20px;
+            margin-top:1px;
+        }
+       
+    </style>
+</head>
+<body>
+    <div id="div1">
+        <h1>Event Bubbling(Boolean value-false)</h1>
+            <p id="para1">1. When inner element is clicked, popup(alert) message shown both alert message like inner element is clicked and outer element is clicked.<br>
+            2. when outer element is clicked then will display the alert message of outer element is clicked</p>
+        </div>
+    </div>
+    <div id="div2"> 
+        <h2>Event Capturing(Boolean value-true)</h2>
+            <p id="para2"> *  when inner element is clicked alert message shown both but order is different compared to event bubbling like outer element is clicked then inner element is clicked
+            *  when outer element is clicked then will display the alert message of outer element is clicked</p>
+        </div>
+    </div>
+    <div id="div3"> 
+        <h1>Important Tips</h1>
+            <p id="para3">1. Event bubbling is the default one and its boolean value is false <br>
+                2. Event capturing is not default one and its boolean value is true<br>
+                3. Event capturing is rarely used in real time projects<br>
+                4. Event bubbling is mostly used in real time projects<br>
+                5. Outer element event alert message is same in event bubbling and event capturing when outer element is clicked<br>
+                6. Inner element event alert message is different in event bubbling and event capturing when inner element is clicked<br>
+                7. Like inner element is clicked in event bubbling first inner element alert message is shown then outer element alert message is shown<br>
+                8. Like inner element is clicked in event capturing first outer element alert message is shown then inner element alert message is shown<br>
+                        The above executed by addEventListener and alert message is shown using alert() method<br>
+                        Always addEventListener method having event,function and boolean value as parameters<br>
+                        like the syntax is
+            </p>
+        </div>
+    </div>
+    <script>
+        //Event Bubbling
+        document.getElementById('div1').addEventListener('click',function(){
+            alert("You clicked outside Element");
+        },false)//wi
+        document.getElementById('para1').addEventListener('click',function(){
+            alert("You clicked inside Element");
+        })
+
+        
+        //Event_Capturing
+         document.getElementById('div2').addEventListener('click',function(){
+            alert("You clicked outside Element");
+        },true)
+        document.getElementById('para2').addEventListener('click',function(){
+            alert("You clicked inside Element");
+        },true)
+
+        //Event_Bubbling
+         document.getElementById('div3').addEventListener('click',function(){
+            alert("You clicked outside Element");
+        })
+        document.getElementById('para3').addEventListener('click',function(){
+            alert("You clicked inside Element");
+        })
+
+         document.getElementById('div1').addEventListener('click',function(){
+            alert("You clicked outside Element");
+        },true)
+        document.getElementById('para1').addEventListener('click',function(){
+            alert("You clicked inside Element");
+        },true)
+
+         document.getElementById('div2').addEventListener('click',function(){
+            alert("You clicked outside Element");
+        },true)
+        document.getElementById('para2').addEventListener('click',function(){
+            alert("You clicked inside Element");
+        },true)
+
+         document.getElementById('div3').addEventListener('click',function(){
+            alert("You clicked outside Element");
+        },true)
+        document.getElementById('para3').addEventListener('click',function(){
+            alert("You clicked inside Element");
+        },true)
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM_event_listener</title>
+</head>
+<body>
+    <div id="root">
+        <h1 id="heading">DOM Event Listener</h1>
+        <p class="para">How to use addeventlistener and deleteeventlistener</p>
+        <button>Removing (Reset)</button>
+    </div>
+    <script>
+        //using one event listener to do multiple tasks like changing background color and changing text
+        document.querySelector('.para').addEventListener('click',function(){
+            document.querySelector('body').style.backgroundColor = 'yellow';
+            document.querySelector('.para').style.backgroundColor = 'pink';
+        })
+        document.querySelector('.para').addEventListener('click',function(){
+            document.querySelector('.para').innerHTML = 'You are clicked me so I changed my text';
+        })
+        document.querySelector('#heading').addEventListener('mouseover',function(){
+            document.querySelector('#heading').innerHTML = "You are hovered over me";
+            document.querySelector('#heading').style.color = 'red';
+        })
+        document.querySelector('#heading').addEventListener('mouseout',function(){
+            document.querySelector('#heading').innerHTML = "DOM Event listener";
+            document.querySelector("#heading").style.color ='black';
+        })
+        //removing event listener
+
+        document.querySelector('.para').addEventListener('mouseover',mouse);
+        
+        function mouse(){
+            // document.querySelector('.para').innerHTML = 'you are moused over me';
+             document.querySelector('body').style.backgroundColor = 'yellow';
+            document.querySelector('.para').style.backgroundColor = 'pink';
+        }
+
+        document.querySelector('.button').addEventListener('click', function(){
+            document.querySelector('.para').removeEventListener('mouseover',mouse);
+        })
+        //  document.querySelector('.para').addEventListener('click',deleted);
+         
+        //  function deleted(){
+        //     document.querySelector('body').style.backgroundColor = 'yellow';
+        //     document.querySelector('.para').style.backgroundColor = 'pink';
+        // }
+        // document.querySelector('button').addEventListener('click',function(){
+        //     document.querySelector('.para').removeEventListener('click',deleted);
+          
+        //  })
+
+
+         //window resize event listener check rightclick inspect and resize the window
+         window.addEventListener('resize',setText);
+         function setText(){
+            document.querySelector('button').innerHTML = 'window resized';
+        
+         }
+        
+
+
+    </script>
+    
+</body>
+</html>

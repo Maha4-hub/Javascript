@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <div id="root">
+        <h1 class="heading">Learning DOM Manipulation</h1>
+        <p>This is a simple example of DOM manipulation using JavaScript.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. </p>
+    </div>
+    <script>
+        const rootNode = document.getElementById("root");
+        console.log(rootNode);
+        const paragraph = document.getElementsByTagName('p');
+        console.log(paragraph);
+        const headerClassElements = document.getElementsByClassName("heading");//This is className so use .
+        console.log(headerClassElements);
+        const element = document.querySelector("#root");//if finding the element of id use #
+        console.log(element);
+        const elementByClass = document.querySelector(".heading");//if finding the element of class use .
+        console.log(elementByClass);
+        const para = document.querySelectorAll('p')
+        console.log(para);
+
+    </script>
+    
+</body>
+</html>

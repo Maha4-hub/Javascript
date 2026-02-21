@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <div id="root">
+        <h1 class="heading">Learning DOM Manipulation</h1>
+        <p>This is a simple example of DOM manipulation using JavaScript.</p>
+        <p id="newpara"> </p>  
+    </div>
+    <div>
+    <img id="peacock" src="peacock.png" alt="Peacock Image">
+    /*image is attribute, if inside div is not possible then add imgae only outside of the div otherwise create new div
+    </div>
+    <script>
+        const rootNode = document.getElementById("root");
+        rootNode.innerHTML = "welcome to learn DOM Manipulation";//changing or alter the html element then use innerHTML
+        console.log(rootNode);
+        document.getElementById('peacock').src = 'parrot.png';//if change image then use the src 
+        //code will be return like above 3 lines of innerHTML or single line of like change the image both are correct
+        document.getElementById('newpara').innerHTML = "This is a new paragraph using DOM manipulation & If adding text then use innerHTML and if image then use src attribute.";//adding new paragraph using innerHTMLDOM
+        //if adding newpara tag also will use like <h2>Hello</h2> then it will show as heading otherwise if adding only text then it will show as simple text paragraph
+        
+        
+
+        
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>creating_removing_HTML elements</title>
+</head>
+<body>
+    <div id="parent">
+        <p class="para">Lorem ipsum dolor sit amet consectetur</p>
+    </div>
+    <script>
+        // Creating a new element and these four lines must be combination of written if adding new element of p tag and appending it to the parent div
+        //if any one line is missing then it will not work
+        // const newpara = document.createElement("p");
+        // newpara.innerHTML = "<h3>This is a new paragraph like child</h3>";
+        // const parent = document.getElementById('parent');
+        // parent.appendChild(newpara);
+
+        // const newpara = document.createElement("p");
+        // newpara.innerHTML = "<h3>This is a new paragraph like child</h3>";
+        // const parent = document.getElementById('parent');
+        // const para = document.querySelector('.para');
+        // parent.insertBefore(newpara,para);//inserting before the existing paragraph
+
+        //creating new child div and appending it to the parent div above procedure same
+        // const newDiv = document.createElement('div')
+        // newDiv.innerHTML = "<p>This is a new div like child</p>";
+        // const parent = document.getElementById('parent');
+        // parent.appendChild(newDiv);
+
+        // const newDiv = document.createElement('div')
+        // newDiv.innerHTML = "<p>This is a new div like child</p>";
+        // const parent = document.getElementById('parent');
+        // parent.insertBefore(newDiv,parent.firstChild);//inserting before the first child of parent div
+
+        // Adding new element and Removing an existing element
+        const newpara = document.createElement("p");
+        newpara.innerHTML = "<h3>This is a new paragraph like child</h3>";
+        const parent = document.getElementById('parent');
+        const para = document.querySelector('.para');
+        parent.appendChild(newpara);
+        para.remove();//removing the existing paragraph
+
+        
+
+    </script>
+    
+</body>
+</html>

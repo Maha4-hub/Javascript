@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>full dom practice</title>
+</head>
+<body>
+    <div id="container">
+        <h1>DOM Practice</h1>
+        <p>This is a practice page for DOM Manipulation</p>
+        <p>In this session how to use HTML elements
+            <li>1.getElementById means use # symbol but we don't use it in this. Use only querySelector</li>
+            <li>2.getelementsbyclass use . symbol but we don't use it in this. Use only querySelector</li>
+            <li>3.getElementsByTagName use directly the tagname like 'h1' or "p"(' '(single) or " "(double))both are same anything we can use. </li>
+            <li>4.querySelector to trace the id of # element or . element</li>
+            <li>5.querySelectorAll</li>
+        </p>
+        <p>if add new para or div we can also do using DOM</p>
+        <p class="para">How to use these methods in JavaScript like:
+            <li>1.Changing or UpdatingElements using innerHTML</li>
+            <li>2.AddingElements using createElement</li>
+            <li>3.RemovingElements using remove </li>
+            <li>4.Updating or changing the style of an element</li>
+            <li>5.changing or updatingAttributes use the word src</li>          
+        </p>
+        <p>If finding elements in the DOM, use querySelector or querySelectorAll</p>
+        <p class="lastChild">If DOM_Elements then use, 
+            <li>1. button (onclick) and call the function</li>
+            <li>2. input (onchange) and call the function and add input.value and convert it to upperCase / lowerCase</li>
+            <li>3. if backgroundColor will change then call the function</li>
+            <li>4. if onmouseover and onmouseout(revert-back to normal) </li>
+        </p>
+    </div>
+    
+
+    <div>
+        <input id="input" type="text" onchange="upperCase">
+        <button id="button" onclick="changeColor()">Click here</button>
+    </div>
+    
+    <script>
+        const container = document.getElementById("container");
+        console.log(container);
+
+        const para = document.getElementsByClassName("para");
+        console.log(para);
+
+        const paragraph = document.getElementsByTagName('p');
+        console.log(paragraph);
+
+        //changing one image to another image using src attribute and use single line code
+        document.querySelector('#image').src = "parrot.png" 
+        
+        //creating new div element and appending it to the container div
+        const newdiv = document.createElement("div");
+        newdiv.innerHTML ="<p>This is a new div</p>";
+        container.appendChild(newdiv);
+        console.log(container);
+
+        //creating new h1 or p tag
+        const heading = document.createElement("h1");
+        heading.innerHTML ="<h1>How to use DOM Elements</h1>";
+        container.insertBefore(heading,container.firstChild);
+        console.log(container);
+        
+        //removing the last child of the container div(that particular line only will remove)
+        const lastChild = document.querySelector('.lastChild');
+        lastChild.remove();
+        console.log(container);
+        
+        
+        document.getElementById('input').onchange = upperCase;
+        function upperCase(){
+            input.value = input.value.toUpperCase();
+        }
+
+        function changeColor(){
+            document.querySelector('#button').style.backgroundColor = "lightblue";
+            doucment.querySelector('body').style.backgroundColor ="lightgreen";
+        }
+
+    </script>
+</body>
+</html>
